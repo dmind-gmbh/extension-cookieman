@@ -82,7 +82,7 @@
                     "advisories": []
                 }
             },
-            "comment": "This lists requirements for the ci: tasks. The Github workflow selectively installs what is needed. ci:composer:audit and ci:node:audit ignore the advisories in allow-failure-parts.<ecosystem>.advisories and the abandoned packages in allow-failure-parts.<ecosystem>.abandoned.",
+            "comment": "This lists requirements for the ci: tasks. The Github workflow selectively installs what is needed. The audit scripts (tooling/audit.sh) ignore the advisories in allow-failure-parts.<ecosystem>.advisories and the abandoned packages in allow-failure-parts.<ecosystem>.abandoned.",
             "requires": {
                 "composer-install": [
                     "ci:composer:audit"
@@ -188,7 +188,8 @@
             "@ci:composer:audit",
             "@ci:node:audit"
         ],
-        "ci:composer:audit": "tooling/audit.sh composer",
-        "ci:node:audit": "tooling/audit.sh nodejs"
+        "ci:audit": "tooling/audit.sh --default=composer --default=nodejs",
+        "ci:composer:audit": "tooling/audit.sh --default=composer",
+        "ci:node:audit": "tooling/audit.sh --default=nodejs"
     }
 }
