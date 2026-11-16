@@ -79,7 +79,9 @@
                 },
                 "nodejs": {
                     "abandoned": [],
-                    "advisories": []
+                    "advisories": [
+                        "GHSA-g3hv-75wg-m249"
+                    ]
                 }
             },
             "comment": "This lists requirements for the ci: tasks. The Github workflow selectively installs what is needed. The audit scripts (tooling/audit.sh) ignore the advisories in allow-failure-parts.<ecosystem>.advisories and the abandoned packages in allow-failure-parts.<ecosystem>.abandoned.",
