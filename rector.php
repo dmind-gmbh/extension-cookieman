@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
 use Rector\PostRector\Rector\NameImportingPostRector;
-use Rector\Set\ValueObject\LevelSetList;
 use Rector\Set\ValueObject\SetList;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
@@ -24,13 +23,11 @@ return RectorConfig::configure()
         __DIR__ . '/config',
         __DIR__ . '/ext_emconf.php',
     ])
-    // uncomment to reach your current PHP version
-    // ->withPhpSets()
+    ->withPhpSets(php82: true)
     ->withPhpVersion(PhpVersion::PHP_82)
     ->withSets([
         // Rector rules
         SetList::CODE_QUALITY,
-        LevelSetList::UP_TO_PHP_82,
 
         Typo3SetList::CODE_QUALITY,
         Typo3SetList::GENERAL,
