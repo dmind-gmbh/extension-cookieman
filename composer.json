@@ -113,6 +113,13 @@
         "build:prod": [
             "yarn --cwd=Build/ run build"
         ],
+        "ci": [
+            "@ci:composer:audit",
+            "@ci:node:audit"
+        ],
+        "ci:audit": "tooling/audit.sh --default=composer --default=nodejs",
+        "ci:composer:audit": "tooling/audit.sh --default=composer",
+        "ci:node:audit": "tooling/audit.sh --default=nodejs",
         "cookieman:bootstrap3-banner": [
             "composer rem --dev 'dmind/cookieman-test-*'",
             "composer req --dev dmind/cookieman-test-bootstrap3-banner:@dev",
@@ -185,13 +192,6 @@
         ],
         "typo3:flush": [
             "@typo3 cache:flush"
-        ],
-        "ci": [
-            "@ci:composer:audit",
-            "@ci:node:audit"
-        ],
-        "ci:audit": "tooling/audit.sh --default=composer --default=nodejs",
-        "ci:composer:audit": "tooling/audit.sh --default=composer",
-        "ci:node:audit": "tooling/audit.sh --default=nodejs"
+        ]
     }
 }
