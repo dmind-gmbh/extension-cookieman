@@ -36,13 +36,13 @@
                             <f:for each="{settings.groups}" key="groupId" as="group">
                                 <div class="accordion-item">
                                     <div class="h2 accordion-header" id="cookieman-acco-h-{groupId}">
-                                      <button type="button" class="accordion-button collapsed" role="button" data-bs-toggle="collapse"
+                                      <button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
                                          data-bs-target="#cookieman-acco-{groupId}"
                                          aria-expanded="false" aria-controls="cookieman-acco-{groupId}">
                                         {f:translate(key: 'group.{groupId}', extensionName: 'cookieman', default: groupId)}
                                       </button>
                                     </div>
-                                    <div id="cookieman-acco-{groupId}" class="accordion-collapse collapse"
+                                    <div id="cookieman-acco-{groupId}" class="accordion-collapse collapse" role="region"
                                          aria-labelledby="cookieman-acco-h-{groupId}"
                                          data-bs-parent="#cookieman-acco">
                                       <div class="accordion-body">
