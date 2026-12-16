@@ -34,23 +34,37 @@
 # summary at the end counts the new and the ignored advisories. Colours come
 # for a terminal and GitHub Actions; FORCE_COLOR turns them on for any output,
 # NO_COLOR off. Long lines wrap at the width of the terminal; without a
-# terminal, at COLUMNS if it is set (DDEV sets it for its hooks).
+# terminal, at COLUMNS if it is set (DDEV sets it for its hooks). The messages
+# of composer, yarn and npm on stderr show only for an audit that stays
+# incomplete after its retries.
 #
 # Exit status: 0 if nothing is new, 1 if an advisory or an abandoned package is
-# not ignored or an audit is incomplete, 2 for a wrong argument.
+# not ignored or an audit is incomplete, 2 for a wrong argument or when git
+# cannot list the lock files that it tracks.
 set -eu
 
 usage='Usage: tooling/audit.sh [-h|--help] [--filter=(new|ignored)] [--default=<argument> ...] [composer] [nodejs] [<lock file> ...]'
 # An ecosystem that an argument names gets a report, also without lock files.
 composer=false composerLocks=''
 nodejs=false nodejsLocks=''
+# Sets $files to the files that git tracks. git fails without a work tree, for example in a git worktree inside a
+# DDEV container: its .git file holds a path of the host.
+trackedFiles() {
+    if ! files=$(git ls-files -- "$@" 2>&1); then
+        echo "ERROR: git cannot list the lock files that it tracks: $files" >&2
+        echo "Give the lock files as arguments, for example: tooling/audit.sh composer.lock" >&2
+        exit 2
+    fi
+}
 addComposer() {
     composer=true
-    composerLocks="$composerLocks $(git ls-files -- composer.lock 'vendor-bin/*/composer.lock')"
+    trackedFiles composer.lock 'vendor-bin/*/composer.lock'
+    composerLocks="$composerLocks $files"
 }
 addNodejs() {
     nodejs=true
-    nodejsLocks="$nodejsLocks $(git ls-files -- ':(glob)**/yarn.lock' ':(glob)**/package-lock.json')"
+    trackedFiles ':(glob)**/yarn.lock' ':(glob)**/package-lock.json'
+    nodejsLocks="$nodejsLocks $files"
 }
 # An ecosystem or a lock file.
 addArgument() {
@@ -70,7 +84,7 @@ defaults=''
 for argument in "$@"; do
     case $argument in
         # The comment at the top of this file.
-        -h|--help) sed -n '2,/^set -eu$/ s/^# \{0,1\}//p' "$0"; exit 0 ;;
+        -h|--help) sed --quiet '2,/^set -eu$/ s/^# \{0,1\}//p' "$0"; exit 0 ;;
         --filter=new|--filter=ignored) filter=${argument#--filter=} ;;
         --default=*) defaults="$defaults ${argument#--default=}" ;;
         *) addArgument "$argument" ;;
@@ -143,18 +157,14 @@ yarn1() {
     fi
 }
 
-# Prints the audit report of one lock file as JSON.
+# Prints the audit report of one lock file as JSON. The tools write warnings and failed requests to stderr; they matter
+# only when no try gives a complete report. So stderr goes to the file $toolErrors.
 auditJson() {
     case $1 in
-        composer) composer --working-dir="$2" audit --locked --abandoned=report --format=json ;;
-        # yarn warns on stderr about each resolution of package.json that overrides a requested version: that is
-        # intended. The other messages of stderr stay.
-        yarn)
-            (cd "$2" && { yarn1 audit --json --non-interactive 2>&1 1>&3 \
-                | grep --invert-match '"Resolution field ' >&2; } 3>&1)
-            ;;
+        composer) composer --working-dir="$2" audit --locked --abandoned=report --format=json 2> "$toolErrors" ;;
+        yarn) (cd "$2" && yarn1 audit --json --non-interactive 2> "$toolErrors") ;;
         # In a terminal, npm draws a progress bar, also with --json.
-        npm) (cd "$2" && npm audit --json --no-progress) ;;
+        npm) (cd "$2" && npm audit --json --no-progress 2> "$toolErrors") ;;
     esac
 }
 
@@ -189,8 +199,9 @@ clearProgress() {
     fi
     if [ -t 1 ]; then printf '\r\033[K'; fi
 }
+toolErrors=$(mktemp)
 # A background job ignores Ctrl-C, so the spinner must end with the script.
-trap clearProgress EXIT
+trap 'clearProgress; rm --force "$toolErrors"' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
@@ -322,13 +333,19 @@ auditEcosystem() {
         # The audit services sometimes refuse a request (for example HTTP 429). Retry before giving up.
         for wait in 10 30 60 none; do
             report=$(auditJson "$tool" "$directory") || true
+            # jq fails on a broken report. Its error shows with the messages of the tool, after the last try.
             result=$(printf '%s\n' "$report" | jq --null-input --compact-output --argjson deprecated "$deprecated" \
-                --argjson graph "$graph" "$chains$normalize") \
+                --argjson graph "$graph" "$chains$normalize" 2>> "$toolErrors") \
                 || result='{"complete": false, "advisories": [], "abandoned": [], "via": {}}'
-            if [ "$wait" = none ] || printf '%s\n' "$result" | jq --exit-status '.complete' > /dev/null; then
+            if printf '%s\n' "$result" | jq --exit-status '.complete' > /dev/null; then
                 break
             fi
             clearProgress
+            if [ "$wait" = none ]; then
+                # The messages of the last try tell why the audit stays incomplete.
+                cat "$toolErrors" >&2
+                break
+            fi
             echo "The audit of $lockFile gave no complete report. Next try in $wait seconds."
             sleep "$wait"
             showProgress "$progressText"
