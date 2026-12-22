@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Rector\CodeQuality\Rector\Expression\InlineIfToExplicitIfRector;
 use Rector\Config\RectorConfig;
 use Rector\PostRector\Rector\NameImportingPostRector;
 use Rector\Set\ValueObject\SetList;
@@ -10,6 +11,7 @@ use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRect
 use Rector\ValueObject\PhpVersion;
 use Ssch\TYPO3Rector\CodeQuality\General\ExtEmConfRector;
 use Ssch\TYPO3Rector\Configuration\Typo3Option;
+use Ssch\TYPO3Rector\Notifications\Christmas2026;
 use Ssch\TYPO3Rector\Set\Typo3LevelSetList;
 use Ssch\TYPO3Rector\Set\Typo3SetList;
 use Ssch\TYPO3Rector\TYPO311\v0\DateTimeAspectInsteadOfGlobalsExecTimeRector;
@@ -56,6 +58,10 @@ return RectorConfig::configure()
         __DIR__ . '/**/AcceptanceReports/*',
         // third-party code, and not in the repository
         __DIR__ . '/**/node_modules/*',
+        // prints a notice and stops rector with exit code 1
+        Christmas2026::class,
+        // keep the TYPO3 idiom "defined('TYPO3') || die();"
+        InlineIfToExplicitIfRector::class,
         DateTimeAspectInsteadOfGlobalsExecTimeRector::class,
         SafeDeclareStrictTypesRector::class => [
             'ext_emconf.php',
