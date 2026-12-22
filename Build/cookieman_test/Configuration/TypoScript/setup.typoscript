@@ -5,7 +5,7 @@
 page {
     5 = TEXT
     5 {
-        value = <button data-cookieman-show>Example button: Adjust your cookie preferences</button>
+        value = <button data-cookieman-show><span>Example button:</span> Adjust your cookie preferences</button>
     }
 
     # subscribe to events

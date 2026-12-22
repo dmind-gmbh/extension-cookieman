@@ -18,6 +18,7 @@ class Constants
 
     public const SELECTOR_modal = '#cookieman-modal';
     public const SELECTOR_btnDataCookiemanShow = '[data-cookieman-show]';
+    public const SELECTOR_btnDataCookiemanShowChild = '[data-cookieman-show] > span';
     public const SELECTOR_btnSaveNotSaveAll = '[data-cookieman-save]:not([data-cookieman-accept-all]):not([data-cookieman-accept-none])';
     public const SELECTOR_btnSaveNone = '[data-cookieman-save][data-cookieman-accept-none]';
     public const SELECTOR_btnSaveAll = '[data-cookieman-save][data-cookieman-accept-all]';

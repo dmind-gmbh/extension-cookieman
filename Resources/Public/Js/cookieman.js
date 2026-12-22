@@ -211,16 +211,11 @@ var cookieman = (function () {
     }
 
     /**
-     * Intercepts clicks on elements with `data-cookieman-show` attribute
+     * Intercepts clicks on elements with `data-cookieman-show` attribute and their descendants
      * even when they are not yet in the DOM.
      */
     function onBodyClick(e) {
-        const target = e.target
-        if (!target) {
-            return
-        }
-
-        if (Object.prototype.hasOwnProperty.call(target.dataset, 'cookiemanShow')) {
+        if (e.target.closest('[data-cookieman-show]')) {
             cookieman.show()
         }
     }

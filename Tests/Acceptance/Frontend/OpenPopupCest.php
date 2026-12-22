@@ -35,6 +35,33 @@ class OpenPopupCest
      * @param AcceptanceTester $I
      * @throws \Exception
      */
+    public function showOnClickOnChildOfDataAttribute(AcceptanceTester $I): void
+    {
+        $I->amOnPage(Constants::PATH_imprint);
+        $I->waitForJS('return typeof cookieman === "object"', 10);
+        $I->clickWithLeftButton(['css' => Constants::SELECTOR_btnDataCookiemanShowChild]);
+        $I->waitForElementVisible(Constants::SELECTOR_modal);
+    }
+
+    /**
+     * @param AcceptanceTester $I
+     * @throws \Exception
+     */
+    public function notShownOnClickOnParentOfDataAttribute(AcceptanceTester $I): void
+    {
+        $I->amOnPage(Constants::PATH_imprint);
+        $I->waitForJS('return typeof cookieman === "object"', 10);
+        $I->executeJS(
+            'document.querySelector("' . Constants::SELECTOR_btnDataCookiemanShow . '").parentElement.click()',
+        );
+        $I->wait(Constants::WAITFOR_timeout);
+        $I->dontSeeElement(Constants::SELECTOR_modal);
+    }
+
+    /**
+     * @param AcceptanceTester $I
+     * @throws \Exception
+     */
     public function notShownOnImprint(AcceptanceTester $I): void
     {
         $I->amOnPage(Constants::PATH_imprint);
