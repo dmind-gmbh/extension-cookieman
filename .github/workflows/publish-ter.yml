@@ -56,4 +56,8 @@ jobs:
         env:
           COMMENT: ${{ steps.get-comment.outputs.comment }}
           VERSION: ${{ steps.get-version.outputs.version }}
-        run: php ~/.composer/vendor/bin/tailor ter:publish --comment "$COMMENT" "$VERSION" cookieman
+        # tailor does not read the export-ignore rules of .gitattributes, git archive does.
+        # tailor needs the prefix: it takes the first folder of the zip file as the root.
+        run: |
+          git archive --format=zip --prefix=cookieman/ --output="$RUNNER_TEMP/cookieman.zip" HEAD
+          php ~/.composer/vendor/bin/tailor ter:publish --artefact="$RUNNER_TEMP/cookieman.zip" --comment "$COMMENT" "$VERSION" cookieman
