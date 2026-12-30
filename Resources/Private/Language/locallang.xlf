@@ -229,6 +229,36 @@
 			<trans-unit id="trackingobject.VISITOR_INFO1_LIVE__default.desc" resname="trackingobject.VISITOR_INFO1_LIVE__default.desc">
 				<source>Google: Security, Advertising for Google Ads, YouTube </source>
 			</trans-unit>
+			<trans-unit id="trackingobject.VISITOR_PRIVACY_METADATA.desc" resname="trackingobject.VISITOR_PRIVACY_METADATA.desc">
+				<source>Set by YouTube</source>
+			</trans-unit>
+			<trans-unit id="trackingobject.__Secure-YNID.desc" resname="trackingobject.__Secure-YNID.desc">
+				<source>YouTube: Stores your settings, helps to detect and resolve problems, also used for analytics and, depending on your ad settings, for advertising</source>
+			</trans-unit>
+			<trans-unit id="trackingobject.__Secure-ROLLOUT_TOKEN.desc" resname="trackingobject.__Secure-ROLLOUT_TOKEN.desc">
+				<source>YouTube: Helps to roll out new features and to measure their effect</source>
+			</trans-unit>
+			<trans-unit id="trackingobject.PREF.desc" resname="trackingobject.PREF.desc">
+				<source>YouTube: Stores your preferred page configuration and playback settings, for example autoplay and player size</source>
+			</trans-unit>
+			<trans-unit id="trackingobject.__Secure-YEC.desc" resname="trackingobject.__Secure-YEC.desc">
+				<source>YouTube: Helps to detect spam, fraud and abuse, also used for analytics</source>
+			</trans-unit>
+			<trans-unit id="trackingobject.__Secure-YENID.desc" resname="trackingobject.__Secure-YENID.desc">
+				<source>YouTube: Stores your settings, helps to detect problems, spam, fraud and abuse, also used for analytics</source>
+			</trans-unit>
+			<trans-unit id="trackingobject.yt-remote-device-id.desc" resname="trackingobject.yt-remote-device-id.desc">
+				<source>Stored in your browser by the YouTube player</source>
+			</trans-unit>
+			<trans-unit id="trackingobject.yt-remote-connected-devices.desc" resname="trackingobject.yt-remote-connected-devices.desc">
+				<source>Stored in your browser by the YouTube player</source>
+			</trans-unit>
+			<trans-unit id="trackingobject.yt-player-headers-readable.desc" resname="trackingobject.yt-player-headers-readable.desc">
+				<source>Stored in your browser by the YouTube player</source>
+			</trans-unit>
+			<trans-unit id="trackingobject.ytidb::LAST_RESULT_ENTRY_KEY.desc" resname="trackingobject.ytidb::LAST_RESULT_ENTRY_KEY.desc">
+				<source>Stored in your browser by the YouTube player</source>
+			</trans-unit>
 			<trans-unit id="trackingobject.DSID.desc" resname="trackingobject.DSID.desc">
 				<source>Google: Security, Functionality, Advertising for AdSense, Campaign Manager, Google Ad Manager, Google Analytics, Display + Video 360, Search Ads 360 </source>
 			</trans-unit>
