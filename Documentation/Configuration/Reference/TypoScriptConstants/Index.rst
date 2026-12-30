@@ -12,6 +12,26 @@ Adjust the TypoScript constants (again, either in a sys_template record or in a 
 
 All constants are prepended with `plugin.tx_cookieman.settings`.
 
+If your site uses the site set ``dmind/cookieman``, you can also set the constants per site in
+``config/sites/<your-site>/settings.yaml``:
+
+.. code-block:: yaml
+
+   plugin:
+     tx_cookieman:
+       settings:
+         theme: bootstrap5-modal
+         links:
+           dataProtectionDeclarationPid: 12
+           imprintPid: 13
+
+These values override the constants of all site sets. A sys_template record or a
+``constants.typoscript`` in the same directory overrides them.
+
+.. note::
+
+   For :ref:`minify` and :ref:`cookie.secure`, use `0` to switch the option off, not `false`.
+
 
 .. _resourcesBasePath:
 
@@ -176,7 +196,7 @@ consentConfigurationVersion
 consentConfigurationVersion
    :sep:`|` :aspect:`Data type:` :ref:`data-type-string`
    :sep:`|` :aspect:`Default:` 1
-   :sep:`|` :aspect:`Example:` 2
+   :sep:`|` :aspect:`Example:` 2026-10
    :sep:`|`
 
    Version of your cookie configuration. Cookieman writes it into the consent cookie.
