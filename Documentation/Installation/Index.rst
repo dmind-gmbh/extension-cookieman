@@ -60,14 +60,14 @@ Installation
 
    .. code-block:: yaml
 
-      sets:
+      dependencies:
         - dmind/cookieman
 
    For evaluation purposes, also add the example set:
 
    .. code-block:: yaml
 
-      sets:
+      dependencies:
         - dmind/cookieman
         - dmind/cookieman-example
 
