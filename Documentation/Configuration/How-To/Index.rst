@@ -51,7 +51,7 @@ Cookieman will inject the tracking codes after user consent with the
            inject = TEXT
            inject {
                insertData = 1
-               value = (
+               value (
                   <script nonce="{request : nonce | value}">
                     var _paq = window._paq || [];
                     _paq.push(['trackPageView']);
@@ -117,7 +117,7 @@ You can add selected TrackingObjects with two (or three) steps in TypoScript:
        GoogleAnalytics {
            inject {
                insertData = 1
-               value = (
+               value (
                  <script nonce="{request : nonce | value}">
                      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
                      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
@@ -332,6 +332,18 @@ Cookieman allows to add external sources with the :ref:`inject <trackingObjects.
            }
        }
    }
+
+If you want to keep inline code, give each `<script>` the nonce as in the examples above and tell TYPO3 to keep
+the nonce, in ``config/sites/<your-site>/csp.yaml``:
+
+.. code-block:: yaml
+
+   behavior:
+     useNonce: true
+
+Without this setting, TYPO3 removes the nonce from pages that it can cache completely. The browser then blocks
+the inline code. With this setting, TYPO3 sends the pages with `Cache-Control: private, no-store`: browsers and
+proxies do not cache them.
 
 .. tip::
 

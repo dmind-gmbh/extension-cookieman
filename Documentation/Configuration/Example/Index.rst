@@ -28,7 +28,7 @@ This example configuration is based on the base TypoScript configuration
                inject = TEXT
                inject {
                    insertData = 1
-                   value = (
+                   value (
                      <script nonce="{request : nonce | value}">
                        var _paq = window._paq || [];
                        _paq.push(['trackPageView']);
@@ -51,7 +51,7 @@ This example configuration is based on the base TypoScript configuration
                inject = TEXT
                inject {
                    insertData = 1
-                   value = (
+                   value (
                        <div>Here be dragons <img src="{asset : EXT:my_ext/Resources/Public/Image/MyImage.png}?{date : U}"></div>
                        <script nonce="{request : nonce | value}">alert('oh la la!')</script>
                    )
