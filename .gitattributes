@@ -4,6 +4,7 @@
 /Build export-ignore
 /Tests export-ignore
 /config export-ignore
+/tooling export-ignore
 /var export-ignore
 
 # Files
