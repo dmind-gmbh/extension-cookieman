@@ -3,30 +3,40 @@ plugin.tx_cookieman.settings.trackingObjects {
         # You can inject eTracker without cookies: https://www.etracker.com/en/support/block-etracker-cookies/
         # So you would include this as usual:
         #
-        #    <!-- Copyright (c) 2000-2019 etracker GmbH. All rights reserved. -->
-        #    <!-- This material may not be reproduced, displayed, modified or distributed -->
-        #    <!-- without the express prior written permission of the copyright holder. -->
-        #    <!-- etracker tracklet 4.1 -->
-        #    <script nonce="{request : nonce | value}">
-        #    //var et_pagename = "";
-        #    //var et_areas = "";
-        #    //var et_url = "";
-        #    //var et_target = "";
-        #    //var et_tval = "";
-        #    //var et_tonr = "";
-        #    //var et_tsale = 0;
-        #    //var et_basket = "";
-        #    //var et_cust = 0;
-        #    </script>
-        #    <script id="_etLoader" nonce="{request : nonce | value}" charset="UTF-8" data-block-cookies="true" data-respect-dnt="true" data-secure-code="ZPKvl3" src="//static.etracker.com/code/e.js"></script>
-        #    <!-- etracker tracklet 4.1 end -->
+        #    page.headerData.10 = TEXT
+        #    page.headerData.10 {
+        #        insertData = 1
+        #        value (
+        #            <!-- Copyright (c) 2000-2019 etracker GmbH. All rights reserved. -->
+        #            <!-- This material may not be reproduced, displayed, modified or distributed -->
+        #            <!-- without the express prior written permission of the copyright holder. -->
+        #            <!-- etracker tracklet 4.1 -->
+        #            <script nonce="{request : nonce | value}">
+        #            //var et_pagename = "";
+        #            //var et_areas = "";
+        #            //var et_url = "";
+        #            //var et_target = "";
+        #            //var et_tval = "";
+        #            //var et_tonr = "";
+        #            //var et_tsale = 0;
+        #            //var et_basket = "";
+        #            //var et_cust = 0;
+        #            </script>
+        #            <script id="_etLoader" nonce="{request : nonce | value}" charset="UTF-8" data-block-cookies="true" data-respect-dnt="true" data-secure-code="ZPKvl3" src="//static.etracker.com/code/e.js"></script>
+        #            <!-- etracker tracklet 4.1 end -->
+        #        )
+        #    }
 
         # ... then gets called when cookie usage is consented:
-        inject (
-            <script nonce="{request : nonce | value}">
-                _etracker.enableCookies()
-            </script>
-        )
+        inject = TEXT
+        inject {
+            insertData = 1
+            value (
+                <script nonce="{request : nonce | value}">
+                    _etracker.enableCookies()
+                </script>
+            )
+        }
 
         show {
             # https://www.etracker.com/en/docs/integration-setup-2/settings-accounts/etracker-cookies/cookies-used/
